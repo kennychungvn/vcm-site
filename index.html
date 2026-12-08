@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCM (Thanh Cong) International Limited</title>
+<meta name="description" content="VCM (Thanh Cong) International Limited — a Hong Kong company engaged in trading, agency, manufacturing and export. 香港公司，業務包括貿易、代理、製造及出口。">
+<style>
+  :root {
+    --navy: #1b2f4a;
+    --navy-2: #243d5e;
+    --ink: #1f2933;
+    --muted: #5b6773;
+    --line: #e3e6ea;
+    --bg: #ffffff;
+    --soft: #f5f7f9;
+    --accent: #b08d57;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+                 "PingFang TC", "PingFang HK", "Noto Sans CJK TC", "Noto Sans CJK HK",
+                 "Microsoft JhengHei", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: inherit; }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); background: #fff; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .mark {
+    flex: none; width: 44px; height: 44px; border-radius: 8px;
+    background: var(--navy); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; letter-spacing: 0.5px;
+  }
+  .brand-name { font-weight: 600; font-size: 17px; line-height: 1.25; color: var(--navy); }
+  .brand-sub { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); letter-spacing: 0.3px; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
+  nav a { text-decoration: none; font-size: 14.5px; color: var(--muted); }
+  nav a:hover { color: var(--navy); }
+
+  /* Hero */
+  .hero { background: var(--navy); color: #fff; }
+  .hero-inner { padding: 96px 0 92px; max-width: 760px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase;
+    color: #d9c39a; border-bottom: 1px solid rgba(217,195,154,.5); padding-bottom: 4px; margin-bottom: 22px;
+  }
+  .hero h1 { margin: 0 0 18px; font-size: 44px; line-height: 1.2; font-weight: 600; letter-spacing: -0.3px; }
+  .hero .lead { margin: 0; font-size: 20px; color: #e6ebf1; }
+  .hero .lead-zh { margin: 6px 0 0; font-size: 18px; color: #bcc8d6; }
+
+  /* Sections */
+  section { padding: 76px 0; }
+  section.alt { background: var(--soft); }
+  .section-title { margin: 0 0 28px; font-size: 28px; font-weight: 600; color: var(--navy); }
+  .section-title .zh { display: block; font-size: 18px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+
+  .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: start; }
+  .about p { margin: 0 0 16px; font-size: 17px; }
+  .about p.zh { color: var(--muted); }
+  .facts { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 8px 22px; }
+  .facts dl { margin: 0; }
+  .facts .row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .facts .row:last-child { border-bottom: 0; }
+  .facts dt { font-size: 12.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-size: 15.5px; color: var(--ink); }
+
+  /* Services */
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 26px 22px; }
+  .card h3 { margin: 0; font-size: 19px; color: var(--navy); font-weight: 600; }
+  .card h3 .zh { font-weight: 400; color: var(--muted); margin-left: 6px; font-size: 17px; }
+  .card p { margin: 14px 0 0; font-size: 15px; color: var(--ink); }
+  .card p.zh { margin-top: 8px; color: var(--muted); }
+
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .contact-item { border: 1px solid var(--line); border-radius: 10px; padding: 26px 26px; }
+  .contact-item h3 { margin: 0 0 12px; font-size: 14px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .contact-item address { font-style: normal; font-size: 17px; }
+  .contact-item .zh { color: var(--muted); margin-top: 6px; font-size: 16px; }
+  .contact-item a.mail { font-size: 18px; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--accent); }
+
+  /* Footer */
+  footer { background: var(--navy); color: #c9d3df; padding: 26px 0; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    .header-inner { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 0; }
+    nav ul { gap: 18px; flex-wrap: wrap; }
+    .hero-inner { padding: 60px 0 56px; }
+    .hero h1 { font-size: 32px; }
+    .hero .lead { font-size: 18px; }
+    .hero .lead-zh { font-size: 16px; }
+    section { padding: 52px 0; }
+    .section-title { font-size: 24px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">VCM</span>
+      <span class="brand-name">VCM (Thanh Cong) International Limited
+        <span class="brand-sub">Hong Kong · 香港</span>
+      </span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About 關於我們</a></li>
+        <li><a href="#services">Services 服務</a></li>
+        <li><a href="#contact">Contact 聯絡</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="eyebrow">Hong Kong Company · 香港公司</span>
+        <h1>VCM (Thanh Cong) International Limited</h1>
+        <p class="lead">Trading, Agency, Manufacturing and Export</p>
+        <p class="lead-zh" lang="zh-Hant">貿易、代理、製造及出口</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2 class="section-title">About Us<span class="zh" lang="zh-Hant">關於我們</span></h2>
+      <div class="about-grid">
+        <div>
+          <p>VCM (Thanh Cong) International Limited is a company registered in Hong Kong. Our business covers trading, agency, manufacturing and export, connecting suppliers and buyers across markets.</p>
+          <p class="zh" lang="zh-Hant">VCM (Thanh Cong) International Limited 是一間在香港註冊的公司。我們的業務涵蓋貿易、代理、製造及出口，連繫不同市場的供應商與買家。</p>
+        </div>
+        <div class="facts">
+          <dl>
+            <div class="row">
+              <dt>Registered in · 註冊地</dt>
+              <dd>Hong Kong · <span lang="zh-Hant">香港</span></dd>
+            </div>
+            <div class="row">
+              <dt>Business · 業務性質</dt>
+              <dd>Trading, Agency, Manufacturer and Exporter<br><span lang="zh-Hant">貿易、代理、製造及出口</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <h2 class="section-title">Our Services<span class="zh" lang="zh-Hant">我們的服務</span></h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Trading<span class="zh" lang="zh-Hant">貿易</span></h3>
+          <p>Sourcing and supplying goods for local and international trade.</p>
+          <p class="zh" lang="zh-Hant">為本地及國際貿易採購及供應貨品。</p>
+        </div>
+        <div class="card">
+          <h3>Agency<span class="zh" lang="zh-Hant">代理</span></h3>
+          <p>Acting as an agent to help business partners arrange commercial dealings.</p>
+          <p class="zh" lang="zh-Hant">擔任代理，協助業務夥伴安排商業往來。</p>
+        </div>
+        <div class="card">
+          <h3>Manufacturing<span class="zh" lang="zh-Hant">製造</span></h3>
+          <p>Manufacturing goods for supply and trade.</p>
+          <p class="zh" lang="zh-Hant">製造貨品，供應客戶及市場。</p>
+        </div>
+        <div class="card">
+          <h3>Export<span class="zh" lang="zh-Hant">出口</span></h3>
+          <p>Handling the export of goods to overseas markets.</p>
+          <p class="zh" lang="zh-Hant">處理貨品出口至海外市場。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2 class="section-title">Contact Us<span class="zh" lang="zh-Hant">聯絡我們</span></h2>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <h3>Registered Address · 註冊地址</h3>
+          <address>
+            1/F, 128 Lam Tsuen San Tsuen, Tai Po,<br>New Territories, Hong Kong
+            <div class="zh" lang="zh-Hant">香港新界大埔林村新村128號1樓</div>
+          </address>
+        </div>
+        <div class="contact-item">
+          <h3>Email · 電郵</h3>
+          <a class="mail" href="mailto:enquiry@vcm-inter.com">enquiry@vcm-inter.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 VCM (Thanh Cong) International Limited</span>
+    <span>Hong Kong · <span lang="zh-Hant">香港</span></span>
+  </div>
+</footer>
+
+</body>
+</html>
